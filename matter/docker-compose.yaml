@@ -1,0 +1,12 @@
+services:
+  matterjs-server:
+    container_name: matterjs-server
+    image: ghcr.io/matter-js/matterjs-server:1.6.1
+    network_mode: host
+    volumes:
+      - ./data:/data
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Amsterdam
+
