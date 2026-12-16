@@ -1,0 +1,19 @@
+services:
+  otbr:
+    container_name: otbr
+    image: openthread/border-router:v2026.12.0
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+      - /dev/ttyUSB0:/dev/ttyUSB0
+    env_file:
+      - ./otbr-env.list
+    volumes:
+      - ./data:/data
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Amsterdam
+
